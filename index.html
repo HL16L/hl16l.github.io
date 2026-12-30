@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataPilot｜让数据分析，简单一步到位。</title>
+<meta name="description" content="DataPilot 轻量级数据分析工作台：Excel/CSV 导入、数据清洗、质量评分、统计分析、可视化图表与 PDF 报告。让数据分析，简单一步到位。">
+<style>
+:root{
+  --blue:#1d4ed8; --blue2:#2563eb; --blue-light:#eff6ff; --navy:#0f2342; --ink:#1e293b; --muted:#64748b;
+  --line:#e2e8f0; --bg:#f8fafc; --white:#ffffff; --green:#15803d; --amber:#b45309; --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--white);line-height:1.7;font-size:16px}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:84px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:var(--blue-light);color:var(--blue);font-size:13px;font-weight:600;letter-spacing:.3px}
+h1,h2,h3{color:var(--navy);line-height:1.3}
+.section-head{max-width:720px;margin-bottom:44px}
+.section-head h2{font-size:32px;margin:14px 0 12px;letter-spacing:-.5px}
+.section-head p{color:var(--muted);font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid transparent;transition:all .2s ease}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(29,78,216,.22)}
+.btn-primary:hover{background:#1e40af;transform:translateY(-1px)}
+.btn-outline{background:#fff;color:var(--blue);border-color:#bfdbfe}
+.btn-outline:hover{background:var(--blue-light)}
+.btn-ghost{background:#f1f5f9;color:var(--ink);border-color:var(--line)}
+.btn-sm{padding:9px 16px;font-size:13px;border-radius:10px}
+.btn-block{width:100%}
+/* Nav */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--navy)}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#60a5fa);color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.brand small{font-size:11px;font-weight:500;color:var(--muted);margin-left:2px}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:14px;color:var(--ink);font-weight:500}
+.nav-links a:hover{color:var(--blue)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:9px;padding:7px 11px;color:var(--navy);font-size:18px}
+/* Hero */
+.hero{background:radial-gradient(circle at 85% 10%,#dbeafe 0,transparent 42%),linear-gradient(180deg,#f8fbff 0%,#ffffff 100%);padding:70px 0 74px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:50px;align-items:center}
+.hero h1{font-size:54px;font-weight:900;letter-spacing:-1px;margin:18px 0 8px}
+.hero .slogan{font-size:26px;font-weight:700;color:var(--blue);margin-bottom:18px}
+.hero .desc{color:var(--muted);font-size:16px;max-width:500px;margin-bottom:24px}
+.value-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.value-chips span{background:#fff;border:1px solid #dbeafe;color:#1e3a8a;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero-note{margin-top:18px;font-size:12px;color:var(--muted)}
+.browser-frame{background:#fff;border:1px solid #dbeafe;border-radius:16px;box-shadow:0 24px 60px rgba(15,35,66,.14);overflow:hidden}
+.browser-bar{height:38px;background:#f1f5f9;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 14px}
+.browser-bar i{width:10px;height:10px;border-radius:50%;background:#cbd5e1}
+.browser-bar i:nth-child(1){background:#fca5a5}.browser-bar i:nth-child(2){background:#fcd34d}.browser-bar i:nth-child(3){background:#86efac}
+.browser-bar span{margin-left:8px;font-size:11px;color:var(--muted);background:#fff;padding:2px 12px;border-radius:6px;border:1px solid var(--line)}
+.float-stat{margin-top:14px;background:#fff;border:1px solid #dbeafe;border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 30px rgba(15,35,66,.06);font-size:13px}
+.float-stat strong{color:var(--navy);font-size:15px}
+.float-stat .tag{background:#dcfce7;color:#166534;padding:3px 10px;border-radius:999px;font-weight:700;font-size:12px}
+/* Stats strip */
+.stat-strip{background:var(--navy);color:#fff;padding:30px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat-item b{display:block;font-size:28px;color:#93c5fd}
+.stat-item span{font-size:13px;color:#cbd5e1}
+/* Features */
+.bg-soft{background:var(--bg)}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:box-shadow .2s,border-color .2s}
+.card:hover{box-shadow:0 12px 32px rgba(15,35,66,.07);border-color:#bfdbfe}
+.icon-box{width:46px;height:46px;border-radius:12px;background:var(--blue-light);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:19px;margin-bottom:18px}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{font-size:14px;color:var(--muted)}
+.card .fine{margin-top:12px;font-size:12px;color:#475569;background:#f8fafc;padding:8px 10px;border-radius:8px;border-left:3px solid #93c5fd}
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;position:relative}
+.step-num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-bottom:14px}
+.step h3{font-size:18px;margin-bottom:8px}
+.step p{font-size:14px;color:var(--muted)}
+/* Screenshots */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.tab-btn{background:#fff;border:1px solid var(--line);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px}
+.tab-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.shot-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 40px rgba(15,35,66,.08)}
+.shot-panel.active{display:block}
+.shot-caption{padding:16px 22px;border-top:1px solid var(--line);background:#fff;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.shot-caption b{color:var(--navy)}
+/* Case */
+.case-hero{background:linear-gradient(135deg,#0f2342,#1e40af);color:#fff;border-radius:22px;padding:36px;margin-bottom:28px}
+.case-hero h3{color:#fff;font-size:25px;margin-bottom:10px}
+.case-hero p{color:#dbeafe;font-size:14px;max-width:860px}
+.mock-badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:12px;padding:4px 11px;border-radius:999px;margin-bottom:14px}
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px}
+.ba-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.ba-box h4{font-size:17px;color:var(--navy);margin-bottom:14px}
+.ba-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.ba-row:last-child{border-bottom:none}
+.ba-row b{font-size:16px}
+.red{color:#dc2626}.green{color:var(--green)}
+.findings{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:22px 0 32px}
+.finding{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:14px}
+.finding b{color:var(--blue)}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.chart-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.chart-card p{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+.report-duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}
+.report-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.report-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.thumb-btn{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:4px;transition:border-color .2s}
+.thumb-btn:hover{border-color:var(--blue)}
+.thumb-btn span{display:block;font-size:11px;color:var(--muted);padding:4px 0 2px}
+/* Audience & pricing */
+.aud-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.aud-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 16px;text-align:center}
+.aud-card .emoji{font-size:28px;margin-bottom:10px}
+.aud-card h3{font-size:16px;margin-bottom:6px}
+.aud-card p{font-size:13px;color:var(--muted)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.price-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;position:relative}
+.price-card.featured{border:2px solid var(--blue);box-shadow:0 18px 40px rgba(29,78,216,.12)}
+.price-tag{position:absolute;top:-13px;left:28px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px}
+.price-name{font-size:21px;font-weight:800;color:var(--navy)}
+.price-num{font-size:34px;font-weight:900;color:var(--blue);margin:10px 0 4px}
+.price-num small{font-size:14px;font-weight:500;color:var(--muted)}
+.price-time{font-size:13px;color:var(--amber);margin-bottom:18px}
+.price-list{list-style:none;flex:1;margin-bottom:20px}
+.price-list li{font-size:14px;color:var(--ink);padding:6px 0 6px 22px;position:relative}
+.price-list li::before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:700}
+.price-not{font-size:12px;color:var(--muted);background:#f8fafc;border-radius:10px;padding:10px;margin-bottom:16px}
+.custom-bar{margin-top:24px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:14px}
+/* FAQ */
+.faq-list{max-width:900px;margin:0 auto;display:grid;gap:14px}
+details.faq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 22px}
+details.faq summary{cursor:pointer;list-style:none;padding:19px 0;font-weight:700;color:var(--navy);font-size:16px;display:flex;justify-content:space-between;align-items:center}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";color:var(--blue);font-size:22px;font-weight:400}
+details.faq[open] summary::after{content:"−"}
+details.faq .faq-body{padding:0 0 20px;color:var(--muted);font-size:14px;border-top:1px dashed var(--line);padding-top:12px}
+footer{background:var(--navy);color:#cbd5e1;padding:38px 0;font-size:13px;text-align:center}
+footer b{color:#fff;font-size:17px}
+/* Modal & toast */
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.78);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-inner{background:#fff;border-radius:16px;max-width:960px;max-height:92vh;overflow:auto;padding:16px;position:relative;width:100%}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 12px;font-weight:700;color:var(--navy)}
+.modal-close{border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:4px 12px;font-size:14px}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .aud-grid{grid-template-columns:repeat(3,1fr)}
+  .price-grid{grid-template-columns:1fr}
+  .nav-links{position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;gap:0;padding:10px 24px;border-bottom:1px solid var(--line);display:none;box-shadow:0 16px 24px rgba(15,35,66,.08)}
+  .nav-links.open{display:flex}
+  .nav-links a{width:100%;padding:11px 0;border-bottom:1px solid #f1f5f9}
+  .menu-btn{display:block}
+  .nav-cta{display:none}
+  .hero h1{font-size:42px}
+  .hero .slogan{font-size:22px}
+  .stat-grid{grid-template-columns:repeat(2,1fr);gap:18px}
+}
+@media (max-width:600px){
+  section{padding:58px 0}
+  .section-head h2{font-size:26px}
+  .feature-grid,.steps,.before-after,.findings,.chart-grid,.report-duo{grid-template-columns:1fr}
+  .aud-grid{grid-template-columns:repeat(2,1fr)}
+  .case-hero{padding:24px}
+  .case-hero h3{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="#top" class="brand" aria-label="DataPilot 首页">
+      <span class="brand-mark">▦</span>
+      <span>DataPilot</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#features">产品功能</a>
+      <a href="#workflow">使用流程</a>
+      <a href="#screenshots">软件展示</a>
+      <a href="#case">案例展示</a>
+      <a href="#pricing">服务入口</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a href="#pricing" class="btn btn-primary btn-sm nav-cta">获取数据分析服务</a>
+  </div>
+</header>
+
+<!-- 1. 首页首屏 -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">本地运行 · 面向非编程用户的轻量数据分析工作台</span>
+      <h1>DataPilot</h1>
+      <p class="slogan">让数据分析，简单一步到位。</p>
+      <p class="desc">面向 Excel 与 CSV 数据的清洗、统计分析与报告工作台。不用先学 Python 或 SQL，通过直观的网页界面完成导入、质量检查、清洗对比、图表分析和 PDF 报告导出。</p>
+      <div class="value-chips">
+        <span>免写代码操作</span>
+        <span>编号字段防串号保护</span>
+        <span>清洗前后可追溯</span>
+        <span>本地电脑运行</span>
+      </div>
+      <div class="hero-ctas">
+        <a href="#screenshots" class="btn btn-primary">查看真实软件界面</a>
+        <a href="#pricing" class="btn btn-outline">查看服务套餐报价</a>
+      </div>
+      <p class="hero-note">页面内所有软件截图与分析图表均来自 DataPilot 在 Windows 本地实际运行，无虚构界面。</p>
+    </div>
+    <div>
+      <div class="browser-frame">
+        <div class="browser-bar"><i></i><i></i><i></i><span>localhost:8501 · DataPilot 智能数据分析工作台</span></div>
+        <img src="assets/shot-home.png" alt="DataPilot 软件首页真实截图">
+      </div>
+      <div class="float-stat">
+        <div><strong>演示案例实测可复算</strong><br><span style="color:var(--muted)">原始 1,000 行 → 清洗后 970 行 · 0 缺失 0 重复</span></div>
+        <span class="tag">GMV ¥404,656.20</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stat-strip">
+  <div class="container stat-grid">
+    <div class="stat-item"><b>6 大模块</b><span>导入 / 清洗 / 质量 / 分析 / 图表 / 报告</span></div>
+    <div class="stat-item"><b>4 步完成</b><span>上传 → 清洗 → 分析 → 导出</span></div>
+    <div class="stat-item"><b>25 项</b><span>自动化测试全部通过（Python 3.14 实测）</span></div>
+    <div class="stat-item"><b>17 项</b><span>Windows 本地浏览器端到端测试通过</span></div>
+  </div>
+</div>
+
+<!-- 2. 产品功能 -->
+<section class="bg-soft" id="features">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">核心功能</span>
+      <h2>把繁琐的数据处理，收进一个清晰工作台</h2>
+      <p>围绕日常 Excel 和 CSV 处理最常见的痛点设计：看不懂代码也能操作，复杂口径有提示，处理过程留痕迹。</p>
+    </div>
+    <div class="feature-grid">
+      <div class="card">
+        <div class="icon-box">01</div>
+        <h3>Excel / CSV 文件导入</h3>
+        <p>支持 .xlsx、.xls 与 .csv 文件。多工作表 Excel 可主动切换选择；CSV 支持 UTF-8、UTF-16、GB18030 编码与逗号、分号等分隔符自动识别。</p>
+        <div class="fine">切换工作表会自动清空旧清洗缓存，避免不同表数据串用。</div>
+      </div>
+      <div class="card">
+        <div class="icon-box">02</div>
+        <h3>数据清洗</h3>
+        <p>重复行删除、缺失值均值/中位数/众数填充、逐字段策略排除与清洗前后对比。支持导出清洗后的 Excel。</p>
+        <div class="fine">订单编号、身份证等标识列和日期列受保护，不会被盲目填充；填充后自动二次去重。</div>
+      </div>
+      <div class="card">
+        <div class="icon-box">03</div>
+        <h3>数据质量评分</h3>
+        <p>实时统计缺失单元格数、缺失率、完全重复行数并给出 0–100 综合质量评分，清洗前后一眼看出改善。</p>
+        <div class="fine">评分只衡量缺失率（60%）和完全重复（40%）；高分但有缺失时软件会弹出风险提醒。</div>
+      </div>
+      <div class="card">
+        <div class="icon-box">04</div>
+        <h3>智能数据分析</h3>
+        <p>数值字段描述性统计、分类字段 TOP 排名与占比、自动文字洞察，以及基于四分位距（IQR）的异常值识别与箱线图。</p>
+        <div class="fine">统计离群不等于业务错误；软件会明确提示口径，异常行只标记、不擅自删除。</div>
+      </div>
+      <div class="card">
+        <div class="icon-box">05</div>
+        <h3>数据可视化</h3>
+        <p>内置柱状图、折线图、散点图、直方图与异常值箱线图。日期字段可直接作为横轴，并按日、月、季、年聚合。</p>
+        <div class="fine">图表为交互式 Plotly 图形，支持悬浮查看数值；当前版本未内置饼图。</div>
+      </div>
+      <div class="card">
+        <div class="icon-box">06</div>
+        <h3>PDF 报告生成</h3>
+        <p>一键生成中文原生 PDF 分析报告：含品牌页眉、数据版本口径、质量分析、合计与占比统计表和明确的无缺失提示。</p>
+        <div class="fine">原生 PDF 聚焦统计表；带复杂图表编排的经营报告可结合导出图表整理（见下方案例说明）。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 使用流程 -->
+<section id="workflow">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">使用流程</span>
+      <h2>四步上手，不需要编程基础</h2>
+      <p>每一步都有中文界面提示和预览，确认无误后再执行，原始数据不会被覆盖。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>上传文件</h3>
+        <p>把 Excel 或 CSV 拖进上传框，多表文件选好工作表，系统自动识别字段类型与日期列。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>数据清洗</h3>
+        <p>查看逐字段填充计划，勾选去重和缺失策略并确认执行，软件自动切换到清洗后数据。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>智能分析</h3>
+        <p>查看统计表、分类占比与自动洞察，选择合适的维度和图表类型做可视化分析。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>导出报告</h3>
+        <p>下载清洗后的 Excel、报告中的关键数据，或一键生成并下载中文 PDF 分析报告。</p>
+      </div>
+    </div>
+    <p style="margin-top:20px;font-size:13px;color:var(--amber)">温馨提示：软件采用本地浏览器会话模式，导出下载完成前请不要刷新（F5）页面；若误刷新，重新导入原文件即可再次处理，原文件不受影响。</p>
+  </div>
+</section>
+
+<!-- 4. 产品展示（真实截图） -->
+<section class="bg-soft" id="screenshots">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">真实软件展示</span>
+      <h2>所见即所得：全部截图来自实际运行界面</h2>
+      <p>点击下方标签切换查看 DataPilot 不同功能页面。蓝白商务风格，左侧导航清晰分区。</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-target="home" role="tab">软件首页</button>
+      <button class="tab-btn" data-target="overview" role="tab">数据概览</button>
+      <button class="tab-btn" data-target="clean" role="tab">数据清洗</button>
+      <button class="tab-btn" data-target="analysis" role="tab">数据分析</button>
+      <button class="tab-btn" data-target="charts" role="tab">数据图表</button>
+      <button class="tab-btn" data-target="pdf" role="tab">PDF 报告</button>
+    </div>
+
+    <div class="shot-panel active" id="panel-home">
+      <img src="assets/shot-home.png" alt="软件首页真实界面">
+      <div class="shot-caption"><span><b>软件首页：</b>支持拖拽上传 Excel / CSV，侧边栏直接选择 Excel 工作表与数据版本。</span><span>真实运行截图</span></div>
+    </div>
+    <div class="shot-panel" id="panel-overview">
+      <img src="assets/shot-overview.png" alt="数据概览真实界面">
+      <div class="shot-caption"><span><b>数据概览：</b>自动统计行数、字段数、缺失与重复，识别日期字段并给出数值统计与缺失分布图。</span><span>真实运行截图</span></div>
+    </div>
+    <div class="shot-panel" id="panel-clean">
+      <img src="assets/shot-clean.png" alt="数据清洗真实界面">
+      <div class="shot-caption"><span><b>数据清洗：</b>去重与缺失策略、字段级清洗保护、清洗前后行数与缺失对比预览。</span><span>真实运行截图</span></div>
+    </div>
+    <div class="shot-panel" id="panel-analysis">
+      <img src="assets/shot-analysis.png" alt="智能分析报告真实界面">
+      <div class="shot-caption"><span><b>智能分析报告：</b>顶部明确显示当前分析口径为「清洗后数据」，展示质量评分与评分口径说明。</span><span>真实运行截图</span></div>
+    </div>
+    <div class="shot-panel" id="panel-charts">
+      <img src="assets/shot-charts.png" alt="数据可视化真实界面">
+      <div class="shot-caption"><span><b>数据可视化：</b>自主选择 X/Y 字段与聚合方式生成交互图表（图中为月度销售趋势）。</span><span>真实运行截图</span></div>
+    </div>
+    <div class="shot-panel" id="panel-pdf">
+      <img src="assets/shot-pdf-ui.png" alt="PDF 报告生成真实界面">
+      <div class="shot-caption"><span><b>PDF 报告生成：</b>界面一键生成并下载中文 PDF 分析报告，标注数据版本口径。</span><span>真实运行截图</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 案例展示 -->
+<section id="case">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">商业演示案例</span>
+      <h2>电商销售数据：从“脏数据”到可复核的经营分析</h2>
+      <p>完整走通“导入原始数据 → 检查质量 → 清洗 → 多维分析 → 导出 Excel 与 PDF 报告”的闭环。</p>
+    </div>
+
+    <div class="case-hero">
+      <span class="mock-badge">模拟生成数据 · 固定种子可复现 · 不冒充真实企业经营数据</span>
+      <h3>《某电商平台 2026 年上半年销售数据分析》</h3>
+      <p>数据范围为 2026 年 1 月 1 日至 6 月 30 日，原始共 1,000 条订单记录、16 个字段。特意设计了缺失、完全重复与金额录入异常，用于演示软件识别与清洗能力，也检验金额口径是否会被人为异常误导。</p>
+    </div>
+
+    <div class="before-after">
+      <div class="ba-box">
+        <h4>清洗前：原始数据质量检查</h4>
+        <div class="ba-row"><span>原始行数 × 字段数</span><b>1,000 × 16</b></div>
+        <div class="ba-row"><span>缺失单元格（支付方式 / 渠道 / 配送时长）</span><b class="red">57 个</b></div>
+        <div class="ba-row"><span>完全重复记录</span><b class="red">30 条</b></div>
+        <div class="ba-row"><span>人为放大 1,000 倍的异常金额记录</span><b class="red">8 笔</b></div>
+        <div class="ba-row"><span>软件数据质量评分</span><b>99 / 100（含高分风险提醒）</b></div>
+      </div>
+      <div class="ba-box" style="border-color:#bfdbfe;background:#f8fbff">
+        <h4>清洗后：自动切换至清洗后口径</h4>
+        <div class="ba-row"><span>有效订单行数（去除 30 条重复）</span><b class="green">970 × 16</b></div>
+        <div class="ba-row"><span>剩余缺失单元格（采用众数填充后）</span><b class="green">0 个</b></div>
+        <div class="ba-row"><span>剩余完全重复记录</span><b class="green">0 条</b></div>
+        <div class="ba-row"><span>订单编号唯一数（编号未做众数填充）</span><b class="green">970 个（100% 唯一）</b></div>
+        <div class="ba-row"><span>清洗后数据质量评分</span><b class="green">100 / 100</b></div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:12px">主要分析结果（均可从清洗后 Excel 直接复算）</h3>
+    <div class="findings">
+      <div class="finding"><b>整体规模：</b>有效销售额（GMV）<strong>¥404,656.20</strong>，有效订单 970 单，平均客单价 <strong>¥417.17</strong>，商品总销量 1,487 件，下单客户 337 人。</div>
+      <div class="finding"><b>月度趋势：</b>2 月低谷 ¥49,509.85 后逐步回升，5 月、6 月环比分别增长 +34.89%、+34.93%，6 月达 <strong>¥93,390.90</strong>。</div>
+      <div class="finding"><b>品类与单品：</b>手机数码贡献 63.72% 销售额（¥257,827.10），服饰鞋包占 10.60%；智能手机与平板电脑两大单品合计占 55.13%。</div>
+      <div class="finding"><b>地区与渠道：</b>华东（30.99%）与华南（20.03%）合计过半；App 端占 39.95%，第三方平台占 29.13% 且客单价达 ¥462.21。</div>
+      <div class="finding"><b>金额口径防坑：</b>8 笔人为异常的真实成交额合计仅 ¥1,904.50，放大后原始列却达 ¥1,904,500.00。若把未审核的原始金额列直接汇总，会比真实 GMV 虚增 <strong>¥1,902,595.50</strong>。</div>
+      <div class="finding"><b>口径透明：</b>去重后（970 行）原始订单金额列合计为 <strong>¥2,307,251.70</strong>（未去重 1,000 行合计为 ¥2,315,153.00）。所有销售额指标均以准确的「订单金额」列计算。</div>
+    </div>
+
+    <h3 style="margin-bottom:8px">分析图表展示（DataPilot 实际生成）</h3>
+    <div class="chart-grid">
+      <div class="chart-card"><img src="assets/chart-trend.png" alt="月度销售趋势折线图"><p>月度销售趋势：2 月探底后稳步回升，6 月达到上半年最高</p></div>
+      <div class="chart-card"><img src="assets/chart-cat.png" alt="商品类别销售额柱状图"><p>商品类别销售额：手机数码是核心支柱</p></div>
+      <div class="chart-card"><img src="assets/chart-region.png" alt="销售地区销售额柱状图"><p>销售地区分布：华东、华南为前两大市场</p></div>
+      <div class="chart-card"><img src="assets/chart-channel.png" alt="销售渠道销售额柱状图"><p>销售渠道销售额：App 端居首</p></div>
+      <div class="chart-card"><img src="assets/chart-box.png" alt="原始订单金额异常值箱线图"><p>异常值识别：箱线图上方 8 个离群点对应人为注入的异常金额</p></div>
+      <div class="chart-card"><img src="assets/shot-date-trend.png" alt="软件内日期按月聚合折线图界面"><p>软件内直接选择「下单日期」按月聚合生成中文月份折线图</p></div>
+    </div>
+
+    <div class="report-duo">
+      <div class="report-card">
+        <h4 style="color:var(--navy);font-size:18px;margin-bottom:8px">原生 PDF：软件直接一键生成</h4>
+        <p style="font-size:14px;color:var(--muted)">DataPilot 界面直接导出的报告，包含 DataPilot 品牌、宣传语、数据版本口径、连续一至八章节、统计表合计与占比，以及无缺失明确提示（共 4 页，不内嵌图表）。点击图片可放大预览。</p>
+        <div class="report-thumbs">
+          <button class="thumb-btn" data-modal="m-pdf1" type="button"><img src="assets/pdf-p1.png" alt="原生PDF第1页缩略图"><span>第 1 页</span></button>
+          <button class="thumb-btn" data-modal="m-pdf3" type="button"><img src="assets/pdf-p3.png" alt="原生PDF第3页缩略图"><span>第 3 页</span></button>
+          <button class="thumb-btn" data-modal="m-id" type="button"><img src="assets/shot-id-protect.png" alt="编号保护提示界面"><span>编号保护演示</span></button>
+        </div>
+      </div>
+      <div class="report-card" style="border-color:#bfdbfe">
+        <h4 style="color:var(--navy);font-size:18px;margin-bottom:8px">商业增强版 PDF：案例编排展示样例</h4>
+        <p style="font-size:14px;color:var(--muted)">在软件清洗导出的真实数据与图表基础上，由外围脚本补充销售额占比、环比与经营建议后排版的 7 页展示报告。它用于展示完整商业交付形态，<strong>不冒充软件一键生成</strong>。</p>
+        <div class="report-thumbs">
+          <button class="thumb-btn" data-modal="m-biz1" type="button"><img src="assets/biz-p1.png" alt="增强报告第1页缩略图"><span>核心摘要</span></button>
+          <button class="thumb-btn" data-modal="m-biz6" type="button"><img src="assets/biz-p6.png" alt="增强报告第6页缩略图"><span>异常与渠道</span></button>
+          <button class="thumb-btn" data-modal="m-biz7" type="button"><img src="assets/biz-p7.png" alt="增强报告第7页缩略图"><span>经营建议</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 适用人群 -->
+<section class="bg-soft" id="audience">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">适用人群</span>
+      <h2>谁适合使用 DataPilot 或委托我们处理数据？</h2>
+      <p>让不常写代码的人也能把表格整理清楚、把数字讲明白。</p>
+    </div>
+    <div class="aud-grid">
+      <div class="aud-card"><div class="emoji">🎓</div><h3>大学生</h3><p>课程数据整理、统计学习与个人实验数据清洗练习（仅限合法自有数据）</p></div>
+      <div class="aud-card"><div class="emoji">👤</div><h3>个人用户</h3><p>个人账单、问卷汇总、清单去重与基础统计</p></div>
+      <div class="aud-card"><div class="emoji">🛒</div><h3>小型电商商家</h3><p>订单台账清洗、商品与地区销售排行、月度对比</p></div>
+      <div class="aud-card"><div class="emoji">📁</div><h3>日常办公人员</h3><p>周报月报数据汇总、缺失与重复检查、汇报图表</p></div>
+      <div class="aud-card"><div class="emoji">📊</div><h3>基础分析需求用户</h3><p>需要快速出统计表与 PDF 报告，但不想学复杂软件</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 服务入口 -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">服务入口</span>
+      <h2>人工接单 + DataPilot 辅助 + 人工复核交付</h2>
+      <p>初期按次测试报价，不办会员、不做自动扣费。最终价格根据数据行数、缺失复杂度和口径确认工作量协商确定。</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-name">基础版 · 数据清洗</div>
+        <div class="price-num">¥9.9 ～ 19.9</div>
+        <div class="price-time">预计交付：资料确认后 12～24 小时内（视工作量）</div>
+        <ul class="price-list">
+          <li>单个 Excel 或 CSV 文件（建议 5 万行以内）</li>
+          <li>完全重复行去除、缺失值按约定规则填充</li>
+          <li>编号/日期字段保护与填充前确认</li>
+          <li>清洗前后行数、缺失与重复对比说明</li>
+          <li>交付：清洗后 Excel + 简短清洗说明</li>
+          <li>免费微调修改 1 次</li>
+        </ul>
+        <div class="price-not">不包含：深度分析报告、复杂图表设计、多表关联、数据录入补录。</div>
+        <button class="btn btn-outline btn-block copy-btn" type="button" data-pkg="基础版（9.9～19.9元）">一键复制需求清单</button>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-tag">热门推荐</div>
+        <div class="price-name">标准版 · 清洗与图表</div>
+        <div class="price-num">¥19.9 ～ 39.9</div>
+        <div class="price-time">预计交付：资料确认后 1 个工作日内</div>
+        <ul class="price-list">
+          <li>包含基础版的全部清洗与校验服务</li>
+          <li>核心指标统计（合计、均值、分类汇总与占比）</li>
+          <li>按确认维度制作 4～6 张基础图表</li>
+          <li>分析汇总 Excel + 清洗后数据表</li>
+          <li>交付：清洗后 Excel + 汇总表 + 图表 PNG</li>
+          <li>免费微调修改 1 次</li>
+        </ul>
+        <div class="price-not">不包含：长篇深度行业研究、饼图、跨文件合并建模、美化 PPT 制作。</div>
+        <button class="btn btn-primary btn-block copy-btn" type="button" data-pkg="标准版（19.9～39.9元）">一键复制需求清单</button>
+      </div>
+
+      <div class="price-card">
+        <div class="price-name">专业版 · 分析报告</div>
+        <div class="price-num">¥39.9 ～ 99</div>
+        <div class="price-time">预计交付：资料确认后 1～2 个工作日</div>
+        <ul class="price-list">
+          <li>包含标准版的清洗、统计与基础图表</li>
+          <li>多维度交叉对比（品类 / 地区 / 渠道 / 趋势等）</li>
+          <li>IQR 异常值识别与口径说明</li>
+          <li>整理结论摘要与可执行建议（基于数据事实）</li>
+          <li>交付：清洗 Excel + 汇总表 + PDF 分析报告</li>
+          <li>免费微调修改 2 次</li>
+        </ul>
+        <div class="price-not">不包含：财务审计鉴证、预测模型开发、无数据依据的市场结论。</div>
+        <button class="btn btn-outline btn-block copy-btn" type="button" data-pkg="专业版（39.9～99元）">一键复制需求清单</button>
+      </div>
+    </div>
+
+    <div class="custom-bar">
+      <div><strong>定制数据分析：¥99 ～ 299 元起评</strong>　先看脱敏样表和数据口径再报价，评估不了或超出能力范围的单子会直接说明不接。</div>
+      <button type="button" class="btn btn-ghost btn-sm copy-btn" data-pkg="定制数据分析（99～299元区间，待评估）">复制定制需求模板</button>
+    </div>
+
+    <div class="card" style="margin-top:22px;padding:20px 24px">
+      <p style="font-size:13px;color:var(--muted)"><strong style="color:var(--navy)">统一服务与合规边界：</strong>① 仅处理客户有权使用的数据，建议先提供脱敏样表评估；② <strong>拒绝伪造数据、篡改实验结果、作业/论文代写代做或虚假经营报告</strong>；③ 报价确认后再开始处理，交付后按约定修改次数内免费修正因我们理解或操作失误造成的错误；因客户提供口径变更导致的大规模重做另行协商；④ 未经客户书面同意，不公开、不转作案例展示客户真实数据，约定交付验收后删除或彻底返还原始文件。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 常见问题 -->
+<section class="bg-soft" id="faq">
+  <div class="container">
+    <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="eyebrow">常见问题</span>
+      <h2>下单或使用前，你可能关心的 6 个问题</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq" open>
+        <summary>支持哪些文件格式？</summary>
+        <div class="faq-body">支持 <strong>.xlsx、.xls（旧版 Excel）和 .csv</strong>。多工作表 Excel 支持在侧边栏选择导入哪一张表；CSV 支持 UTF-8、UTF-16（含 BOM）和 GB18030 编码以及逗号、分号、Tab、竖线分隔符自动识别，也可手动指定。注意：.xls 单表上限为 65,536 行；多层复杂合并表头、加密文件或跨多表关联的报表，建议先整理成单表再导入。</div>
+      </details>
+      <details class="faq">
+        <summary>是否需要安装 Python？</summary>
+        <div class="faq-body">如果您只是<strong>委托我们做数据分析服务</strong>，完全不需要安装 Python，把文件和需求发给我们即可，您收到的是清洗后的 Excel、图表或 PDF 报告。如果您想<strong>在自己电脑上运行 DataPilot 软件源码</strong>，目前需要 Python 3.11 及以上环境，但下载我们提供的一键启动包后，只需双击启动脚本即可自动完成环境创建与依赖安装（已实测通过）。</div>
+      </details>
+      <details class="faq">
+        <summary>是否需要编程基础？</summary>
+        <div class="faq-body">不需要。所有操作都在中文网页界面完成：上传文件、勾选清洗选项、选择 X/Y 轴字段生成图表、点击按钮生成 PDF。您只需要懂自己表格里每一列的业务含义——例如哪些列不能盲目填均值，软件会在计划中提示。</div>
+      </details>
+      <details class="faq">
+        <summary>数据是否会自动上传到云端？</summary>
+        <div class="faq-body">我们依据软件实际代码如实说明：<br>1. <strong>在本地电脑运行 DataPilot 时</strong>，软件通过本机 Streamlit 服务运行，配置限定在 <code>localhost / 127.0.0.1</code> 本机监听并关闭了使用统计遥测，代码中没有把您上传的文件发送到外部服务器的逻辑，分析过程在您自己电脑上完成。<br>2. <strong>两种例外情况</strong>：如果未来把软件部署到远程云服务器，文件会上传到该服务器处理；如果您购买我们的代处理服务，文件会通过您与我们沟通所用的平台（如闲鱼聊天窗口）传输。后者我们承诺仅在本地处理、不向无关第三方扩散、不擅自公开，并按订单约定删除原始文件。</div>
+      </details>
+      <details class="faq">
+        <summary>分析结果是否完全准确？</summary>
+        <div class="faq-body">工具自动化计算可以避免手工拉公式的很多低级错误，但<strong>没有任何软件能保证业务口径 100% 不出偏差</strong>。软件内的“质量评分 100 分”只代表缺失单元格为 0 且没有完全重复行，不代表金额或业务逻辑天然正确（例如 8 笔被放大千倍的订单金额在清洗后仍是业务上的异常值，需要按口径判断）。我们的做法是：处理前先和您确认字段口径 → 清洗后由软件做安全校验 → 人工复算核心合计与交叉汇总，并在交付说明里写明计算口径，方便您抽查复核。</div>
+      </details>
+      <details class="faq">
+        <summary>如何获取数据分析服务？</summary>
+        <div class="faq-body">四步即可：① 在上方「服务入口」挑选大致匹配的套餐，点击<strong>「一键复制需求清单」</strong>；② 在您看到本介绍页的平台内（例如闲鱼商品咨询或平台官方允许的咨询入口）发送需求清单，并可先附一份<strong>隐藏姓名、手机号、地址等敏感列后的脱敏样表</strong>；③ 我们确认工作量与口径后给出准确报价和处理时间，在平台内完成下单；④ 按约定时间交付文件，在约定修改次数内完成微调。请勿向任何陌生人进行脱离平台担保的私下转账。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <b>DataPilot</b>
+    <p style="margin-top:6px;color:#93c5fd">让数据分析，简单一步到位。</p>
+    <p style="margin-top:10px;font-size:12px;color:#94a3b8">本页案例数据为固定规则生成的模拟数据，不代表任何真实企业。页面截图均取自软件真实运行环境。</p>
+  </div>
+</footer>
+
+<!-- 弹窗：静态 img src，保证在线发布后依然有效 -->
+<div class="modal" id="m-pdf1" role="dialog" aria-modal="true"><div class="modal-inner"><div class="modal-head"><span>DataPilot 原生 PDF · 第 1 页</span><button class="modal-close" type="button">关闭 ×</button></div><img src="assets/pdf-p1.png" alt="原生PDF第1页大图"></div></div>
+<div class="modal" id="m-pdf3" role="dialog" aria-modal="true"><div class="modal-inner"><div class="modal-head"><span>DataPilot 原生 PDF · 分类统计与占比</span><button class="modal-close" type="button">关闭 ×</button></div><img src="assets/pdf-p3.png" alt="原生PDF第3页大图"></div></div>
+<div class="modal" id="m-id" role="dialog" aria-modal="true"><div class="modal-inner"><div class="modal-head"><span>编号字段保护实测：众数填充后仅剩编号缺失并给出黄色警告</span><button class="modal-close" type="button">关闭 ×</button></div><img src="assets/shot-id-protect.png" alt="编号保护实测大图"></div></div>
+<div class="modal" id="m-biz1" role="dialog" aria-modal="true"><div class="modal-inner"><div class="modal-head"><span>商业增强版 PDF · 第 1 页核心摘要（外围脚本编排）</span><button class="modal-close" type="button">关闭 ×</button></div><img src="assets/biz-p1.png" alt="增强版第1页大图"></div></div>
+<div class="modal" id="m-biz6" role="dialog" aria-modal="true"><div class="modal-inner"><div class="modal-head"><span>商业增强版 PDF · 第 6 页渠道与异常分析</span><button class="modal-close" type="button">关闭 ×</button></div><img src="assets/biz-p6.png" alt="增强版第6页大图"></div></div>
+<div class="modal" id="m-biz7" role="dialog" aria-modal="true"><div class="modal-inner"><div class="modal-head"><span>商业增强版 PDF · 第 7 页经营结论与建议</span><button class="modal-close" type="button">关闭 ×</button></div><img src="assets/biz-p7.png" alt="增强版第7页大图"></div></div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    });
+  });
+
+  // 截图 Tab 切换
+  var tabs = document.querySelectorAll('.tab-btn');
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tabs.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.shot-panel').forEach(function(p){ p.classList.remove('active'); });
+      document.getElementById('panel-' + btn.getAttribute('data-target')).classList.add('active');
+    });
+  });
+
+  // 弹窗预览
+  document.querySelectorAll('.thumb-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var m = document.getElementById(btn.getAttribute('data-modal'));
+      if(m){ m.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    });
+  });
+  document.querySelectorAll('.modal').forEach(function(m){
+    m.addEventListener('click', function(e){ if(e.target === m){ m.classList.remove('open'); document.body.style.overflow=''; } });
+    m.querySelector('.modal-close').addEventListener('click', function(){
+      m.classList.remove('open'); document.body.style.overflow='';
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ document.querySelectorAll('.modal.open').forEach(function(m){ m.classList.remove('open'); }); document.body.style.overflow=''; }
+  });
+
+  // Toast + 需求清单一键复制
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+  function fallbackCopy(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(err) { showToast('复制受限，请直接选中文字复制'); }
+    document.body.removeChild(ta);
+  }
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pkg = btn.getAttribute('data-pkg');
+      var text = '【DataPilot 数据分析需求单】\n1. 意向套餐：' + pkg + '\n2. 文件类型与行数：（如 .xlsx，约多少行、几列、几个工作表）\n3. 希望解决的问题：（如去重、缺失填充规则、统计哪些指标、要哪些图表/报告章节）\n4. 特殊口径说明：（如哪一列是有效销售额、编号列是否允许为空、金额异常如何处理）\n5. 期望交付时间：\n6. 已脱敏样表：（可先隐藏姓名/电话/地址列后提供 20～50 行样表）\n（说明：不接作业/论文代写代做、伪造数据、篡改实验结果或虚假经营报告）';
+      var done = function(){
+        var old = btn.textContent;
+        btn.textContent = '已复制 ✓ 可直接粘贴发送';
+        setTimeout(function(){ btn.textContent = old; }, 2200);
+        showToast('需求清单已复制，粘贴到平台内咨询窗口即可发送');
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+      } else { fallbackCopy(text, done); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
